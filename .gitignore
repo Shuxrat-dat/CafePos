@@ -33,3 +33,6 @@ media_test/
 !.env.example
 
 # local editor/agent config
+
+# server logs
+logs/
