@@ -1,11 +1,13 @@
 from django.urls import path
 
-from . import booking_views, guest_views, orders_views, views
+from . import archive_views, booking_views, guest_views, orders_views, views
 
 urlpatterns = [
     path("", views.floor, name="floor"),
     path("floor/grid/", views.floor_grid, name="floor_grid"),
     path("tables/", views.table_map, name="table_map"),
+    path("archive/", archive_views.archive, name="archive"),
+    path("archive/table/<int:table_id>/", archive_views.archive_table, name="archive_table"),
     path("search/", views.global_search, name="global_search"),
     path("quick-add/<int:dish_id>/", views.quick_add, name="quick_add"),
     path("orders/<int:order_id>/toggle-stage/", views.toggle_order_stage, name="toggle_order_stage"),

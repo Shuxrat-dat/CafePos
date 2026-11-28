@@ -5349,3 +5349,27 @@ msgstr "1 dona — %(p)s"
 
 msgid "Сколько штук"
 msgstr "Necha dona"
+
+msgid "Архив"
+msgstr "Arxiv"
+
+msgid "Нажмите на стол — его заказы за %(n)s дней, по дням."
+msgstr "Stolni bosing — uning %(n)s kunlik buyurtmalari, kunma-kun."
+
+msgid "Навынос и доставка за %(n)s дня, по дням."
+msgstr "Olib ketish va yetkazib berish, %(n)s kunlik, kunma-kun."
+
+msgid "Заказы за %(n)s дней, по дням."
+msgstr "%(n)s kunlik buyurtmalar, kunma-kun."
+
+msgid "За эти дни заказов навынос не было."
+msgstr "Bu kunlarda olib ketish buyurtmalari bo‘lmagan."
+
+msgid "За эти дни за этим столом заказов не было."
+msgstr "Bu kunlarda bu stolda buyurtma bo‘lmagan."
+
+msgid "Заказов нет"
+msgstr "Buyurtmalar yo‘q"
+
+msgid "%(n)s заказ"
+msgstr ""

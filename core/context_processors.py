@@ -88,6 +88,8 @@ def _nav(request):
         ("debts", _("Долги"), "wallet", PAYMENT_ROLES, {"debts", "debt_detail"}),
         ("stock", _("Склад"), "package", STOCK_ROLES, {"stock", "stock_count", "stock_movements", "stock_writeoff", "product_create", "product_edit"}),
         ("reports", _("Отчёты"), "bar-chart", REPORT_ROLES, {"reports"}),
+        # Архив заказов: столы за 7 дней, навынос за 3 дня
+        ("archive", _("Архив"), "archive", PAYMENT_ROLES, {"archive", "archive_table"}),
         ("manage_printers", _("Принтеры"), "printer", MANAGE_ROLES, {"manage_printers", "printer_create", "printer_edit"}, printer_problems),
         ("manage_settings", _("Настройки"), "settings", MANAGE_ROLES, {"manage_settings", "manage_staff", "staff_create", "staff_edit", "menu_qr", "tables_qr"}),
     ]

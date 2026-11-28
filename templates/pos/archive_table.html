@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate 'Архив' %}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <a href="{% url 'archive' %}" class="text-sm text-muted hover:text-brand inline-flex items-center gap-1">{% icon "arrow-left" 14 %}{% translate 'Архив' %}</a>
+  <h1 class="page-title">{{ table.hall|tr }} · {% blocktranslate trimmed with n=table.number %}Стол {{ n }}{% endblocktranslate %}</h1>
+  <p class="page-sub">{% blocktranslate trimmed with n=table_days %}Заказы за {{ n }} дней, по дням.{% endblocktranslate %}</p>
+</div>
+{% translate 'За эти дни за этим столом заказов не было.' as empty_text %}
+{% include "pos/_archive_days.html" %}
+{% endblock %}
