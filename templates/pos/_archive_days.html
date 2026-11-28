@@ -1,0 +1,27 @@
+{% load i18n ui %}
+{# Заказы по дням: заголовок дня с числом заказов и суммой оплаченных, ниже строки заказов #}
+{% for day, orders, paid in days %}
+  <section class="mb-4">
+    <h2 class="flex items-center justify-between gap-2 text-[15px] font-bold text-ink mb-1.5">
+      <span class="flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-brand"></span>{{ day|date:"j E, l" }}</span>
+      <span class="text-sm font-semibold text-muted tabular-nums">{% blocktranslate trimmed with n=orders|length %}Заказов: {{ n }}{% endblocktranslate %} · {{ paid|money }}</span>
+    </h2>
+    <div class="card divide-y divide-line">
+      {% for o in orders %}
+        <a href="{% if o.status == 'open' %}{% url 'order_detail' o.id %}{% else %}{% url 'order_view' o.id %}{% endif %}"
+           class="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 first:rounded-t-xl last:rounded-b-xl">
+          {% if show_type %}<span class="text-slate-500">{% if o.order_type == 'delivery' %}{% icon "bike" 18 %}{% else %}{% icon "shopping-bag" 18 %}{% endif %}</span>{% endif %}
+          <span class="font-semibold tabular-nums w-12">№{{ o.number }}</span>
+          <span class="tabular-nums text-sm w-12">{{ o.created_at|time:"H:i" }}</span>
+          <span class="flex-1 min-w-0 truncate text-sm text-muted">{{ o.waiter.first_name|default:o.waiter.username }}{% if o.customer_name %} · {{ o.customer_name }}{% endif %}</span>
+          {% if o.status == 'paid' %}<span class="badge bg-emerald-50 text-emerald-700">{% translate 'Оплачен' %}</span>
+          {% elif o.status == 'open' %}<span class="badge bg-amber-50 text-amber-800">{% translate 'Открыт' %}</span>
+          {% else %}<span class="badge bg-red-50 text-red-700">{% translate 'Отменён' %}</span>{% endif %}
+          <span class="font-semibold tabular-nums w-28 text-right {% if o.status == 'cancelled' %}line-through text-muted{% endif %}">{{ o.total|money }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% empty %}
+  <div class="card">{% translate 'Заказов нет' as t1 %}{% include "components/empty.html" with icon="archive" title=t1 text=empty_text %}</div>
+{% endfor %}

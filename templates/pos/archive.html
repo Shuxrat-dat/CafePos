@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate 'Архив' %}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <h1 class="page-title">{% translate 'Архив' %}</h1>
+</div>
+<div class="flex gap-2 mb-4">
+  <a href="{% url 'archive' %}" class="btn {% if tab == 'tables' %}btn-primary{% else %}btn-secondary{% endif %}">{% icon "table" 18 %}{% translate 'Столы' %}</a>
+  <a href="{% url 'archive' %}?tab=takeaway" class="btn {% if tab == 'takeaway' %}btn-primary{% else %}btn-secondary{% endif %}">{% icon "shopping-bag" 18 %}{% translate 'Навынос' %}</a>
+</div>
+
+{% if tab == 'tables' %}
+  <p class="page-sub mb-3">{% blocktranslate trimmed with n=table_days %}Нажмите на стол — его заказы за {{ n }} дней, по дням.{% endblocktranslate %}</p>
+  {% for hall in halls %}
+    <section class="mb-4">
+      {% if halls|length > 1 %}<h2 class="flex items-center gap-2 text-[15px] font-bold text-ink mb-1.5"><span class="w-1.5 h-4 rounded-full bg-brand"></span>{{ hall|tr }}</h2>{% endif %}
+      <div class="grid wgrid">
+        {% for table in hall.tables.all %}
+          <a href="{% url 'archive_table' table.id %}" class="wcard {% if table.archive_count %}wcard-busy{% else %}wcard-free{% endif %}">
+            <span class="wcard-num">{{ table.number }}</span>
+            <span class="wcard-pill">{% blocktranslate trimmed with n=table.archive_count %}Заказов: {{ n }}{% endblocktranslate %}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% empty %}
+    <div class="card">{% translate 'Залов пока нет' as t1 %}{% include "components/empty.html" with icon="table" title=t1 %}</div>
+  {% endfor %}
+{% else %}
+  <p class="page-sub mb-3">{% blocktranslate trimmed with n=takeaway_days %}Навынос и доставка за {{ n }} дня, по дням.{% endblocktranslate %}</p>
+  {% translate 'За эти дни заказов навынос не было.' as empty_text %}
+  {% include "pos/_archive_days.html" with show_type=True %}
+{% endif %}
+<style>
+  /* Плитки столов как на схеме зала */
+  .wgrid { display:grid; gap:clamp(4px,.45vw,8px); grid-template-columns:repeat(auto-fill,minmax(clamp(112px,13vw,200px),1fr)); }
+  .wcard { display:flex; flex-direction:column; justify-content:space-between; min-height:clamp(90px,min(10vw,15vh),140px); padding:clamp(11px,1.2vw,15px); border-radius:18px; border:1px solid #E3E8EF; background:#F3F6FA; box-shadow:0 1px 2px rgba(60,36,18,.04); transition:transform .12s, box-shadow .12s; }
+  .wcard:hover { box-shadow:0 8px 22px -12px rgba(60,36,18,.35); }
+  .wcard:active { transform:scale(.97); }
+  .wcard-num { font-size:clamp(22px,2.3vw,30px); font-weight:800; line-height:1; letter-spacing:-.02em; color:#1E1915; }
+  .wcard-pill { display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:4px 10px; border-radius:10px; font-size:12px; font-weight:700; text-align:center; background:#DCE5F1; color:#475569; }
+  .wcard-busy { background:linear-gradient(160deg,#FFF3A6,#FFE15C); border-color:#F2D45C; }
+  .wcard-busy .wcard-pill { background:rgba(255,255,255,.72); color:#78350F; }
+  @media (prefers-reduced-motion: reduce) { .wcard { transition:none; } }
+</style>
+{% endblock %}

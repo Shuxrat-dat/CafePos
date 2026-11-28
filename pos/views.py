@@ -273,8 +273,11 @@ def _floor_context(request):
                 table.state = "free"
             counts[table.state] += 1
     # Навынос и доставка, которые ещё готовятся или ждут выдачи (в том числе уже оплаченные)
+    # Только сегодняшние: блюда навынос часто не отмечают «поданными», и оплаченные заказы висели неделями
+    today_start = timezone.make_aware(datetime.combine(timezone.localdate(), datetime.min.time()))
     paid_in_work = (
-        Order.objects.filter(status=Order.Status.PAID, items__status__in=["queued", "cooking", "ready"])
+        Order.objects.filter(status=Order.Status.PAID, items__status__in=["queued", "cooking", "ready"],
+                             created_at__gte=today_start)
         .exclude(order_type=Order.OrderType.DINE_IN)
         .distinct()
         .prefetch_related("items__modifiers")
@@ -521,8 +524,7 @@ def table_map(request):
     """Схема залов для официанта и кассира: нажал на стол, открылся его заказ (или новый, если стол свободен).
     Официант видит чужие занятые столы, но открыть их не может, кассир открывает любые."""
     context = _floor_context(request)
-    if request.user.simple_floor:
-        context["counter_orders"] = []  # официанту навынос и доставка видны в «Заказах», здесь только столы
+    context["counter_orders"] = []  # навынос и доставка — в «Архиве» и в «Заказах», на схеме только столы
     # Кассиру и администратору — фильтр «чьи это столы»: официанты, у которых сейчас есть открытые столы
     waiters = {}
     for hall in context["halls"]:
